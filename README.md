@@ -49,6 +49,38 @@ ws remove tokyo
 
 Safely removes the workspace. Uncommitted changes are snapshotted, and branches with unmerged commits are preserved.
 
+## Example
+
+```
+$ ws list
+Workspaces
+   mexico-city  → fix/e2e-tests
+
+$ ws init feature/my-another-feature
+
+✈️  Welcome to Zurich!
+1,200+ fountains, all with drinkable water.
+
+Creating new branch: feature/my-another-feature
+Moved terminal to: /Users/me/project/.worktrees/zurich
+✅ Ready.
+
+zurich $ ws list
+Workspaces
+   mexico-city  → fix/e2e-tests
+   zurich       → feature/my-another-feature
+
+zurich $ ws remove zurich
+
+🗑️  Removed workspace Zurich
+
+Deleted git worktree: /Users/me/project/.worktrees/zurich
+Branch deleted: feature/my-another-feature (was fully merged)
+✅ Done.
+
+Moved terminal to: /Users/me/project
+```
+
 ## How It Works
 
 Git worktrees allow you to check out multiple branches simultaneously in separate directories. This tool wraps git worktree commands with:
